@@ -64,8 +64,13 @@ App.poll_result()
    ├─ queue empty?  -> after(50, poll_result) again
    └─ got result    -> save it, redraw charts, start the animation
 
-[Cancel] ─► cancel_event.set()    # the search raises LimitReached("Cancelled") within 1000 nodes
+[Cancel] ─► cancel_event.set()    # the search raises LimitReached("Cancelled") on its next node
 ```
+
+Python detail found while testing: with the default GIL switch interval (5 ms) the search thread
+starves Tk, and redrawing 7 buttons took 2.7 s during a search. `App` sets
+`sys.setswitchinterval(0.0005)` (named constant `GIL_SWITCH_INTERVAL`), which brings it back to
+0.02 s.
 
 Rule to say in the defense: **only the main thread touches widgets.** Tkinter is not thread-safe,
 so the worker only computes and puts the result on a `queue.Queue`. The main thread reads it with
@@ -90,9 +95,9 @@ additions:
 
 ## Done when
 
-- [ ] `app.py` is deleted; `python main.py` starts the app.
-- [ ] N = 2..6 all draw correctly and fit the window.
-- [ ] BFS on a 5x5 with 60 shuffle moves: the window stays responsive, Cancel stops it, and it
+- [x] `app.py` is deleted; `python main.py` starts the app.
+- [x] N = 2..6 all draw correctly and fit the window.
+- [x] BFS on a 5x5 with 60 shuffle moves: the window stays responsive, Cancel stops it, and it
       ends with "limit" or "Cancelled".
-- [ ] DFS on 3x3 finishes without a 5,000-step animation.
-- [ ] No file in `gui/` contains search logic.
+- [x] DFS on 3x3 finishes without a 5,000-step animation.
+- [x] No file in `gui/` contains search logic.

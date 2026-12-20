@@ -128,7 +128,7 @@ Progress:
 - [x] M1 Core puzzle
 - [x] M2 Algorithm framework
 - [x] M3 New algorithms
-- [ ] M4 GUI
+- [x] M4 GUI
 - [ ] M5 Benchmark and Docker
 - [ ] M6 Report
 - [ ] M7 Team guide

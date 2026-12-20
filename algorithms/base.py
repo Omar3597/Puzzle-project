@@ -6,6 +6,7 @@ MAX_NODES = 300_000   # above 181,440 = every solvable 3x3 state, so BFS can sti
 MAX_SECONDS = 15
 MAX_EXPLORED = 200    # states kept for the "searching" animation
 CLOCK_CHECK_EVERY = 1000  # reading the clock is slow, so only look at it now and then
+CANCELLED_MESSAGE = "Cancelled"  # the GUI looks for this message to tell Cancel from a limit
 
 
 class LimitReached(Exception):
@@ -36,7 +37,7 @@ class SearchStats:
             raise LimitReached(f"Node limit reached ({self.max_nodes:,})")
         # Checking an Event is cheap, so Cancel reacts on every node.
         if self.cancel_event is not None and self.cancel_event.is_set():
-            raise LimitReached("Cancelled")
+            raise LimitReached(CANCELLED_MESSAGE)
         if self.expanded % CLOCK_CHECK_EVERY == 0:
             if time.perf_counter() - self.start > self.max_seconds:
                 raise LimitReached(f"Time limit reached ({self.max_seconds} s)")
