@@ -18,6 +18,10 @@ The rule that makes this readable: **views only draw, the sidebar only reports c
 decides.** For example, the Sidebar does not know what Shuffle does. It only calls
 `on_shuffle(size, moves)`.
 
+## Window title
+
+`N-Puzzle AI Solver` (today it is `AIM 315 - Intelligent Agent & Search Problem`).
+
 ## Sidebar controls
 
 1. **Board size N**: option menu `2, 3, 4, 5, 6` (default 3)

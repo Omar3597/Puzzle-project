@@ -5,8 +5,8 @@ Read this file first, then [plan/README.md](plan/README.md).
 
 ## Context
 
-- **Course:** AIM 315, Intelligent Agent & Search Problem (college project, presented and
-  defended in front of the instructor).
+- **Course:** Artificial Intelligence, practical project. Two students (CS department) defend it
+  in front of the instructor, who asks questions about the code and the ideas behind it.
 - **What it is:** an N x N sliding-puzzle solver with a desktop GUI. The user picks the board size
   (N = 2..6) and the number of shuffle moves, picks an algorithm, and watches it search and solve.
   Charts compare the algorithms' time, expanded nodes and path length.

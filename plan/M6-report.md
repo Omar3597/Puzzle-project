@@ -43,7 +43,7 @@ Everything is centered, in one sans-serif font (Aptos or Calibri):
 |---|---|---|
 | 1 | October 6 University | bold, large |
 | 2 | Faculty of Information Systems and Computer Science | bold, medium |
-| 3 | AIM 315 - Intelligent Agent & Search Problem - Practical Project | regular, small |
+| 3 | Artificial Intelligence - Practical Project | regular, small (no course code) |
 | (space) | | |
 | 4 | N-Puzzle AI Solver | bold, very large (the project title) |
 | (space) | | |
@@ -66,41 +66,37 @@ Team Members table, with thin black borders, header row in bold:
 
 ## Report structure
 
-Target length: **8-10 A4 pages, not counting the cover.** Every section answers one question.
-If a paragraph does not help the reader understand the project or its results, cut it.
+Target length: **5-6 A4 pages, not counting the cover.** The team has to study it, so it must stay
+short without losing content: tables instead of paragraphs where possible, one idea per
+paragraph, no repetition between sections. If a sentence does not help the reader understand the
+project or its results, cut it.
 
 | # | Section | Content | Size |
 |---|---|---|---|
-| 1 | Problem description | the N x N puzzle, goal state, what the program does | ½ page |
-| 2 | Agent and environment | goal-based agent, environment properties, PEAS table | ½ page |
-| 3 | Problem formulation | states, actions, goal test, path cost; reachable states (n²)!/2; **solvability rule for odd and even widths** with the 2x2 example; Manhattan distance and why it is admissible | 1 page |
-| 4 | Algorithms | the 7 algorithms, grouped by the 4 categories: idea in 2-3 sentences each; then **one summary table**: complete / optimal / time / space | 2 pages |
-| 5 | Implementation | the dependency diagram `gui -> algorithms -> core`; the algorithm contract; node and time limits; background thread. Short: the report explains ideas, not every file | 1 page |
-| 6 | Results | boards used; the table from `report/results/results.md`; the 2 charts | 1½ pages |
-| 7 | Comparison and discussion | by pairs: BFS vs DFS, Greedy vs A*, A* vs IDA*, Hill Climbing vs Simulated Annealing; what the 4x4 and 5x5 runs show about exponential growth | 1 page |
-| 8 | Conclusion | which algorithm to use when | ¼ page |
-| 9 | Screenshots | the images below, each with a one-line caption | 1-2 pages |
+| 1 | Problem and agent | the N x N puzzle and its goal; what the program does; goal-based agent; environment properties in one line; compact PEAS table | ¾ page |
+| 2 | Problem formulation | states, actions, goal test, path cost; reachable states (n²)!/2; **solvability rule for odd and even widths** with the 2x2 example; Manhattan distance and why it is admissible | ¾ page |
+| 3 | Algorithms | the 7 algorithms by category, 2-3 sentences each; then **one summary table**: complete / optimal / time / space | 1½ pages |
+| 4 | Implementation | the dependency diagram `gui -> algorithms -> core`; node and time limits; background thread; screenshot 1 | ¾ page |
+| 5 | Results | the two tables from `report/results/` and the nodes chart; screenshot 2 | 1¼ pages |
+| 6 | Discussion and conclusion | one line per pair: BFS vs DFS, Greedy vs A*, A* vs IDA*, HC vs SA; what the 4x4 and 5x5 runs show about exponential growth; which algorithm to use when | ¾ page |
+
+There is no separate screenshots section: each screenshot sits in the section it supports.
 
 Fix the old mix-up: the board called "Medium" in the old report is the one called `HARD` in the
 old tests. In the new report, boards are named only as in `report/results/`.
 
 ## Screenshots (the team takes them)
 
-Put them in `report/screenshots/` with exactly these names:
+Only 2, because the instructor sees the app running on the laptop. Put them in
+`report/screenshots/` with exactly these names:
 
-| File | What it shows |
-|---|---|
-| `01-main-window.png` | main window, 3x3 board after a shuffle |
-| `02-searching.png` | the "Searching..." animation |
-| `03-solved.png` | solved board (green) with the cost and move list |
-| `04-hill-climbing-stuck.png` | Hill Climbing stuck (red board) |
-| `05-board-4x4.png` | a 4x4 board |
-| `06-board-6x6.png` | a 6x6 board |
-| `07-limit-reached.png` | BFS on a big board ending with "Limit reached" |
-| `08-charts.png` | the comparison charts with all 7 algorithms |
+| File | What it shows | Used in |
+|---|---|---|
+| `01-solved.png` | the whole window: a solved 3x3 board (green), the move list, and the charts filled with all 7 algorithms | section 4 |
+| `02-limit-reached.png` | the whole window: a 4x4 or 5x5 board where BFS ended with "Limit reached" | section 5 |
 
 If a file is missing, the build puts a clear placeholder box there
-(`[Screenshot 03-solved.png missing]`) and prints a warning. **Never hand in a report that has a
+(`[Screenshot 01-solved.png missing]`) and prints a warning. **Never hand in a report that has a
 placeholder in it.**
 
 ## How to write it
@@ -123,7 +119,7 @@ placeholder in it.**
 The report is graded, so every box must be checked.
 
 **Content**
-- [ ] Every number matches `report/results/results.md` exactly.
+- [ ] Every number matches the files in `report/results/` exactly.
 - [ ] Algorithm names are the same everywhere: text, tables, charts, GUI.
 - [ ] Every claim about complete / optimal / time / space is correct (compare with Russell &
       Norvig).
@@ -142,7 +138,7 @@ The report is graded, so every box must be checked.
 - [ ] No heading is alone at the bottom of a page; no table row is split across two pages.
 - [ ] Every table and figure fits the page width and is readable when printed in black and white.
 - [ ] No screenshot placeholder left.
-- [ ] 8-10 pages, not counting the cover.
+- [ ] 5-6 pages, not counting the cover.
 
 ## Done when
 

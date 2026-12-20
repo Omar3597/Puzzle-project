@@ -24,31 +24,36 @@ answer anything.**
   frontier...).
 - Only the team reads it, not the instructor. It is not linked from the report, and Docker ignores
   it.
-- Short: about **250 lines or fewer**. Each answer is 2-4 lines, the way you would say it out loud.
+- **Short: about 150 lines or fewer.** Each answer is 1-3 lines, the way you would say it out
+  loud. No background the report already explains at length: the guide is for revising, not for
+  learning from zero.
+- **Ordered by priority.** The first section alone must be enough if the team only has 15 minutes.
+  Everything after it is for when there is more time.
 - No `humanizer` (it is for English text).
 - **Every answer must be true for the final code.** Check numbers against `report/results/`,
   constants and names against the code. A wrong answer here is a wrong answer in the defense.
 
 ## Sections
 
-1. **المشروع في دقيقة:** what the program does, how to run it, what the user picks.
-2. **المشكلة:** state, actions, goal, cost; the solvability rule for odd and even widths with the
-   2x2 example; Manhattan and why it is admissible.
-3. **الـ 7 algorithms:** one table with: the idea in one line, complete?, optimal?, where it wins,
-   where it loses. Then the 4 pairs and the lesson each one teaches.
-4. **خريطة الكود:** "if the instructor says *show me X*, open file Y, function Z". One line per
-   topic: solvability, heuristic, each algorithm, the limits, the registry, the thread, the board
-   drawing.
-5. **الأسئلة المتوقعة وإجاباتها:** the main section. Grouped: concepts / algorithms / code /
-   design decisions. Cover at least the list below.
-6. **أفخاخ:** things not to say. Examples: "DFS is optimal", "Greedy is optimal because it uses a
-   heuristic", "IDA* uses no memory at all", "unsolvable means even size".
-7. **لو طلب يشوفه شغال:** at most 4 steps that show the strongest points in under 2 minutes (for
-   example, shuffle a 4x4, run BFS until it hits the limit, then run A* on the same board).
+1. **لو معاك ربع ساعة بس (must-read):** the 10 most likely questions with short answers. Take
+   them from the list below: the solvability rule, Manhattan admissible, BFS vs DFS, Greedy vs A*,
+   A* vs IDA*, HC vs SA, why BFS fails on 4x4, why these 7 algorithms, why a thread, how the code
+   is split.
+2. **الـ 7 algorithms في جدول:** one row each: the idea in one line, complete?, optimal?, where it
+   loses. No paragraphs.
+3. **خريطة الكود:** a table: "the instructor says *show me X*" → file and function. One row per
+   topic: solvability, heuristic, each algorithm, the limits, the registry, the thread.
+4. **باقي الأسئلة:** the rest of the list below, short answers.
+5. **أفخاخ (5 lines):** things not to say, for example "DFS is optimal", "Greedy is optimal
+   because it uses a heuristic", "IDA* uses no memory at all", "even size means unsolvable".
+6. **لو طلب يشوفه شغال (3 steps):** for example, shuffle a 4x4, run BFS until it hits the limit,
+   then run A* on the same board.
 
 ## Questions to cover (at least)
 
-Notes in English for the agent. The guide gives the answers in Arabic.
+Notes in English for the agent. The guide gives the answers in Arabic. The "why not X" questions
+(UCS, DLS/IDS, Bidirectional, RBFS/SMA*, GA) go into **one** answer, one line per algorithm,
+under the question "why these 7?".
 
 - **Why is the solvability rule different for even widths?** A vertical move jumps a tile over
   n-1 tiles. Odd n: an even count, so the inversion parity never changes. Even n: the parity flips
@@ -90,6 +95,6 @@ Notes in English for the agent. The guide gives the answers in Arabic.
 
 ## Done when
 
-- [ ] `Team_Guide/GUIDE.md` exists, ≤ ~250 lines.
+- [ ] `Team_Guide/GUIDE.md` exists, ≤ ~150 lines, with the must-read section first.
 - [ ] Every answer is checked against the final code and `report/results/`.
 - [ ] The user has read it and approved it.
