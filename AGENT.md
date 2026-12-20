@@ -15,7 +15,7 @@ Read this file first, then [plan/README.md](plan/README.md).
 - **Algorithms (7):** BFS, DFS (uninformed) · Greedy Best-First, A* (informed) · IDA*
   (memory-bounded) · Hill Climbing, Simulated Annealing (local search). Do not add others without
   a team decision; the reasons are in
-  [plan/M5](plan/M5-report-and-defense.md#questions-to-be-ready-for).
+  [plan/M7](plan/M7-team-guide.md#questions-to-cover-at-least).
 - **Most important goal:** the code will be **read aloud and explained** in the defense. Clear
   code beats clever code every time.
 
@@ -24,16 +24,18 @@ Read this file first, then [plan/README.md](plan/README.md).
 | Path | What |
 |---|---|
 | [plan/README.md](plan/README.md) | decisions, target structure, milestone list with progress checkboxes |
-| [plan/M1-core-puzzle.md](plan/M1-core-puzzle.md) ... [M5](plan/M5-report-and-defense.md) | one file per milestone: tasks, tests, "done when" list |
+| [plan/M1-core-puzzle.md](plan/M1-core-puzzle.md) ... [M7](plan/M7-team-guide.md) | one file per milestone: tasks, tests, "done when" list |
 | `core/puzzle.py` | the problem: `Puzzle(n)` |
 | `algorithms/` | the search algorithms, one file per category |
 | `gui/` | the customtkinter + matplotlib interface |
 | `tests/` | pytest tests |
-| `Team_Guide/` | guides for the team |
-| `REPORT.md` | the written report |
+| `scripts/benchmark.py` | writes the numbers and charts the report uses into `report/results/` |
+| `report/` | the report: `REPORT.md` (text), `REPORT.docx` (printed deliverable), its build script |
+| `Team_Guide/GUIDE.md` | defense prep in Egyptian Arabic, for the team only |
 
-Until M4 is done, some of these paths do not exist yet. The old files (`puzzle.py`,
-`algorithms.py`, `app.py`, `test_puzzle.py`) are removed by the milestone that replaces them.
+Until the milestones are done, some of these paths do not exist yet. The old files (`puzzle.py`,
+`algorithms.py`, `app.py`, `test_puzzle.py`, root `REPORT.md`) are removed by the milestone that
+replaces them.
 
 ## How to work
 
@@ -45,6 +47,26 @@ Until M4 is done, some of these paths do not exist yet. The old files (`puzzle.p
 
 If something in the plan turns out wrong or impossible, update the plan file in the same commit,
 and say why in the commit message. Do not silently do something else.
+
+### Stop points: M6 and M7
+
+**Never start M6 (report) or M7 (Team_Guide) on your own.** When the next milestone is one of
+them, stop, tell the user which milestone is next, and wait. The user switches to the strongest
+model before these two. Start only when the user explicitly says to start that milestone, in a
+message sent after you stopped. Approval for one milestone never covers the other. This holds
+even when the user said "do all the milestones" earlier.
+
+## Report rules (M6)
+
+- **`report/REPORT.docx` is the deliverable** (it is printed and graded). `report/REPORT.md` is
+  its text, kept so the team can read it in VS Code.
+- The Word file is always built with `python report/build_report.py`. Never edit it by hand.
+- Every number comes from `report/results/` (written by `scripts/benchmark.py`). Never type a
+  number by hand.
+- The English text goes through the **`humanizer`** skill. Use the **`docx`** skill for the Word
+  file, and look at every rendered page before handing it over.
+- No mistakes are acceptable: the M6 checklist must be fully checked, and the user approves the
+  final Word file.
 
 ## Architecture rules
 
@@ -149,6 +171,7 @@ docker compose run --rm test             # same, inside Docker
 
 - Put search logic in `gui/`, or GUI code in `algorithms/` or `core/`.
 - Bring back the custom-state text box (removed on purpose).
-- Change `MAX_NODES` / `MAX_SECONDS` without updating `plan/README.md` and `REPORT.md`.
-- Write numbers into `REPORT.md` by hand. They come from `scripts/benchmark.py`.
+- Change `MAX_NODES` / `MAX_SECONDS` without updating `plan/README.md` and `report/REPORT.md`,
+  and running the benchmark again.
+- Start M6 or M7 without the user's explicit go-ahead.
 - Make a test pass by weakening it. Fix the code, or tell the team why the test is wrong.

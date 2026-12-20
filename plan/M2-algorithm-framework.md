@@ -165,7 +165,7 @@ The list order is the menu order: group by category, in lecture order.
 
 - [ ] `algorithms.py` is deleted and the package exists.
 - [ ] The 4 algorithms follow the contract and have the full docstring.
-- [ ] Results match the old version (same costs as in today's REPORT.md).
+- [ ] Results match the old version (same costs as in the old root `REPORT.md`: 2, 14 and 31).
 - [ ] `pytest` passes.
 
 The old `app.py` will not run between M2 and M4. That is expected: M4 rewrites it.

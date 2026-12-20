@@ -55,7 +55,8 @@ def simulated_annealing(puzzle, start, stats, rng=random,
 - The returned path is the real walk (it can be long, and it wanders). The GUI handles long paths
   (M4).
 - `rng` is a parameter so the tests are repeatable.
-- **Defense point:** this fixes the weakness that the current REPORT.md admits for Hill Climbing.
+- **Defense point:** this fixes the weakness that the old report admits for Hill Climbing
+  ("random restarts, simulated annealing ... are outside this project").
   Run both on the same shuffle: HC gets stuck, SA gets out of the local optimum.
 
 ---

@@ -33,7 +33,7 @@ Seven algorithms, in pairs that each teach one comparison:
 - A* vs IDA*: the same optimal search with a lot of memory or very little.
 - Hill Climbing vs Simulated Annealing: getting stuck vs escaping a local optimum.
 
-Not implemented (see the reasons in [M5](M5-report-and-defense.md#questions-to-be-ready-for)):
+Not implemented (see the reasons in [M7](M7-team-guide.md#questions-to-cover-at-least)):
 UCS, DLS, IDS, Bidirectional, RBFS, SMA*, Genetic Algorithm.
 
 ## Target structure
@@ -60,18 +60,25 @@ Puzzle-project/
 │   ├── test_puzzle.py
 │   └── test_algorithms.py
 ├── scripts/
-│   └── benchmark.py           # produces the results table for REPORT.md
+│   └── benchmark.py           # writes the results tables and charts into report/results/
+├── report/
+│   ├── REPORT.md              # the report text (readable in VS Code)
+│   ├── REPORT.docx            # the printed deliverable, built from REPORT.md
+│   ├── build_report.py        # REPORT.md -> REPORT.docx, with the cover page
+│   ├── requirements.txt       # python-docx
+│   ├── results/               # benchmark output (never edited by hand)
+│   └── screenshots/           # taken by the team
+├── Team_Guide/
+│   └── GUIDE.md               # defense prep, in Egyptian Arabic, for the team only
 ├── plan/                      # this folder
-├── Team_Guide/                # guides for the team (content to be decided)
 ├── AGENT.md                   # context and rules for anyone (human or AI) working on the code
-├── REPORT.md
 ├── requirements.txt
 ├── Dockerfile
 └── docker-compose.yml
 ```
 
-The algorithm files follow the same 4 categories as the lecture, so each file can be presented by
-one person.
+The algorithm files follow the same 4 categories as the lecture, so each file can be explained on
+its own.
 
 ### Dependency rule (the most important one)
 
@@ -99,15 +106,22 @@ A test checks this rule (see [M2](M2-algorithm-framework.md)).
 
 ## Milestones
 
-Do them in order. Each one ends with the tests passing and the app still runnable.
+Do them in order. Each one ends with all tests passing. (The old app does not run between M2 and
+M4; M4 replaces it.)
 
-| # | Milestone | Priority |
+| # | Milestone | Note |
 |---|---|---|
-| [M1](M1-core-puzzle.md) | Core: generalize the puzzle to N x N, fix solvability | MUST |
-| [M2](M2-algorithm-framework.md) | Algorithm framework + move the 4 existing algorithms | MUST |
-| [M3](M3-new-algorithms.md) | The 3 new algorithms | MUST |
-| [M4](M4-gui.md) | GUI split into components, N x N board, worker thread | MUST |
-| [M5](M5-report-and-defense.md) | Benchmark, REPORT.md, Docker, defense notes | MUST (benchmark is NICE) |
+| [M1](M1-core-puzzle.md) | Core: generalize the puzzle to N x N, fix solvability | |
+| [M2](M2-algorithm-framework.md) | Algorithm framework + move the 4 existing algorithms | |
+| [M3](M3-new-algorithms.md) | The 3 new algorithms | |
+| [M4](M4-gui.md) | GUI split into components, N x N board, worker thread | |
+| [M5](M5-benchmark-and-docker.md) | Benchmark (numbers and charts for the report), Docker | |
+| [M6](M6-report.md) | The report: `report/REPORT.md` + the printed `REPORT.docx` | **STOP before it** |
+| [M7](M7-team-guide.md) | `Team_Guide/GUIDE.md`: defense prep in Egyptian Arabic | **STOP before it** |
+
+**STOP** means an AI agent must stop before starting that milestone and wait for the user to
+start it explicitly (the user switches to the strongest model first). See the box at the top of
+each of those files.
 
 Progress:
 
@@ -115,4 +129,6 @@ Progress:
 - [ ] M2 Algorithm framework
 - [ ] M3 New algorithms
 - [ ] M4 GUI
-- [ ] M5 Report and defense
+- [ ] M5 Benchmark and Docker
+- [ ] M6 Report
+- [ ] M7 Team guide
