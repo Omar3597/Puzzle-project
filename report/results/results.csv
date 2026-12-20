@@ -1,0 +1,22 @@
+board,start_state,algorithm,category,outcome,message,path_length,expanded_nodes,time_seconds
+3x3 hard,8 6 7 2 5 4 3 0 1,BFS,Uninformed,solved,Solved,31,181439,0.297526
+3x3 hard,8 6 7 2 5 4 3 0 1,DFS,Uninformed,solved,Solved,40757,44186,0.082862
+3x3 hard,8 6 7 2 5 4 3 0 1,Greedy Best-First (Manhattan),Informed,solved,Solved,47,100,0.000380
+3x3 hard,8 6 7 2 5 4 3 0 1,A* (Manhattan),Informed,solved,Solved,31,20291,0.082544
+3x3 hard,8 6 7 2 5 4 3 0 1,IDA* (Manhattan),Memory-bounded,solved,Solved,31,14196,0.048841
+3x3 hard,8 6 7 2 5 4 3 0 1,Hill Climbing,Local search,stuck,Stuck at local optimum,,2,0.000032
+3x3 hard,8 6 7 2 5 4 3 0 1,Simulated Annealing,Local search,solved,Solved,1805,3303,0.011256
+4x4,2 3 4 8 6 7 10 11 1 5 15 14 13 9 0 12,BFS,Uninformed,limit,"Node limit reached (300,000)",,300001,0.667089
+4x4,2 3 4 8 6 7 10 11 1 5 15 14 13 9 0 12,DFS,Uninformed,limit,"Node limit reached (300,000)",,300001,0.658032
+4x4,2 3 4 8 6 7 10 11 1 5 15 14 13 9 0 12,Greedy Best-First (Manhattan),Informed,solved,Solved,47,195,0.001094
+4x4,2 3 4 8 6 7 10 11 1 5 15 14 13 9 0 12,A* (Manhattan),Informed,solved,Solved,25,992,0.005726
+4x4,2 3 4 8 6 7 10 11 1 5 15 14 13 9 0 12,IDA* (Manhattan),Memory-bounded,solved,Solved,25,544,0.002882
+4x4,2 3 4 8 6 7 10 11 1 5 15 14 13 9 0 12,Hill Climbing,Local search,stuck,Stuck at local optimum,,6,0.000072
+4x4,2 3 4 8 6 7 10 11 1 5 15 14 13 9 0 12,Simulated Annealing,Local search,solved,Solved,6629,14502,0.071037
+5x5,1 9 8 3 5 7 4 10 14 15 12 2 17 13 19 6 16 22 18 20 11 21 0 23 24,BFS,Uninformed,limit,"Node limit reached (300,000)",,300001,0.771658
+5x5,1 9 8 3 5 7 4 10 14 15 12 2 17 13 19 6 16 22 18 20 11 21 0 23 24,DFS,Uninformed,limit,"Node limit reached (300,000)",,300001,0.738035
+5x5,1 9 8 3 5 7 4 10 14 15 12 2 17 13 19 6 16 22 18 20 11 21 0 23 24,Greedy Best-First (Manhattan),Informed,solved,Solved,40,274,0.002408
+5x5,1 9 8 3 5 7 4 10 14 15 12 2 17 13 19 6 16 22 18 20 11 21 0 23 24,A* (Manhattan),Informed,solved,Solved,36,1914,0.017596
+5x5,1 9 8 3 5 7 4 10 14 15 12 2 17 13 19 6 16 22 18 20 11 21 0 23 24,IDA* (Manhattan),Memory-bounded,solved,Solved,36,1349,0.011067
+5x5,1 9 8 3 5 7 4 10 14 15 12 2 17 13 19 6 16 22 18 20 11 21 0 23 24,Hill Climbing,Local search,stuck,Stuck at local optimum,,17,0.000254
+5x5,1 9 8 3 5 7 4 10 14 15 12 2 17 13 19 6 16 22 18 20 11 21 0 23 24,Simulated Annealing,Local search,no goal,Did not reach the goal (T cooled down),,50000,0.336451

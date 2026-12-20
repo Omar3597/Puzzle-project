@@ -38,7 +38,7 @@ with the new structure.
 
 ## Done when
 
-- [ ] `python scripts/benchmark.py` writes the 4 files to `report/results/` and finishes in about
+- [x] `python scripts/benchmark.py` writes the 4 files to `report/results/` and finishes in about
       a minute (the limits keep the 4x4 and 5x5 runs short).
-- [ ] Running it twice gives the same table (except the time column).
-- [ ] `docker compose run --rm test` passes and `docker compose up app` starts the app.
+- [x] Running it twice gives the same table (except the time column).
+- [x] `docker compose run --rm test` passes and `docker compose up app` starts the app.

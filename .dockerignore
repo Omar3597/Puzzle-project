@@ -1,4 +1,10 @@
 .git
 __pycache__
 *.pyc
+.pytest_cache
+plan/
+report/
+Team_Guide/
+scripts/
+AGENT.md
 REPORT.md
