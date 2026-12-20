@@ -12,6 +12,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY puzzle.py algorithms.py app.py test_puzzle.py ./
+# Everything that is not part of the app is listed in .dockerignore
+COPY . .
 
-CMD ["python", "app.py"]
+CMD ["python", "main.py"]
