@@ -95,6 +95,6 @@ under the question "why these 7?".
 
 ## Done when
 
-- [ ] `Team_Guide/GUIDE.md` exists, ≤ ~150 lines, with the must-read section first.
-- [ ] Every answer is checked against the final code and `report/results/`.
+- [x] `Team_Guide/GUIDE.md` exists, ≤ ~150 lines, with the must-read section first.
+- [x] Every answer is checked against the final code and `report/results/`.
 - [ ] The user has read it and approved it.
