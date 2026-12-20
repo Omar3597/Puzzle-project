@@ -125,7 +125,7 @@ each of those files.
 
 Progress:
 
-- [ ] M1 Core puzzle
+- [x] M1 Core puzzle
 - [ ] M2 Algorithm framework
 - [ ] M3 New algorithms
 - [ ] M4 GUI

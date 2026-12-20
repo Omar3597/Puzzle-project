@@ -101,6 +101,6 @@ Move to **pytest** (add `pytest` to `requirements.txt`). Each check becomes a `t
 
 ## Done when
 
-- [ ] `core/puzzle.py` exists and `puzzle.py` is deleted.
-- [ ] No `3` or `9` left that means "board size".
-- [ ] `pytest tests/test_puzzle.py` passes.
+- [x] `core/puzzle.py` exists and `puzzle.py` is deleted.
+- [x] No `3` or `9` left that means "board size".
+- [x] `pytest tests/test_puzzle.py` passes.
