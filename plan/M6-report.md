@@ -148,4 +148,4 @@ The report is graded, so every box must be checked.
 
 - [x] `python report/build_report.py` builds `report/REPORT.docx` with no warnings.
 - [x] Every box in the checklist is checked.
-- [ ] **The user has read the Word file and approved it.**
+- [x] **The user has read the Word file and approved it.**

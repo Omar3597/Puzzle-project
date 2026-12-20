@@ -130,5 +130,5 @@ Progress:
 - [x] M3 New algorithms
 - [x] M4 GUI
 - [x] M5 Benchmark and Docker
-- [ ] M6 Report
+- [x] M6 Report
 - [ ] M7 Team guide
