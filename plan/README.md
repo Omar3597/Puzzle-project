@@ -131,4 +131,4 @@ Progress:
 - [x] M4 GUI
 - [x] M5 Benchmark and Docker
 - [x] M6 Report
-- [ ] M7 Team guide
+- [x] M7 Team guide
