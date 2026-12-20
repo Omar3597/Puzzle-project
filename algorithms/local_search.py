@@ -43,7 +43,7 @@ def simulated_annealing(puzzle, start, stats, rng=random,
     almost a random walk) and cools down (exploit, almost Hill Climbing). That is how it
     climbs out of the local optimum where Hill Climbing stops.
     Complete: no (probabilistic). Optimal: no, the path is the real walk and it wanders.
-    Time: O(max_steps * b). Space: O(max_steps) for the path.
+    Time: O(max_steps * b). Space: O(1) besides the path it records.
     `rng` is a parameter so tests and the benchmark can use a seeded random.Random.
     """
     state = start

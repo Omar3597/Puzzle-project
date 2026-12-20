@@ -7,7 +7,7 @@ def idastar(puzzle, start, stats):
     Each round goes as deep as f allows; the next round's limit is the smallest f that
     was cut off. Same answers as A* with memory proportional to the path only.
     Complete: yes. Optimal: yes. Time: O(b^d), it re-expands nodes each round.
-    Space: O(d), only the current path.
+    Space: O(b*d), only the current path and the neighbors of each state on it.
     """
     path = [start]
     on_path = {start}  # same states as `path`, as a set so the "in a loop?" check is O(1)

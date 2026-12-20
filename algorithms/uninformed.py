@@ -27,11 +27,12 @@ def bfs(puzzle, start, stats):
 def dfs(puzzle, start, stats):
     """Depth-First Search: expands the deepest node first (LIFO stack).
 
-    Same code as BFS except `pop()` instead of `popleft()`. It is iterative because a
-    recursive version would pass Python's recursion limit on long paths.
+    Same shape as BFS, with a stack (`pop()`) in place of a queue (`popleft()`). It is
+    iterative because a recursive version would pass Python's recursion limit on long paths.
     Complete: yes here (finite graph with a visited set). Optimal: no, the path it
     finds is usually thousands of moves long.
-    Time: O(b^m), m = longest path. Space: O(b*m) with the visited set, O(n^2) states.
+    Time: O(b^m), m = longest path. Space: the stack is O(b*m), but the visited set can
+    grow to every reachable state.
     """
     frontier = [start]  # a list used as a stack
     parents = {start: None}  # also works as the 'visited' set; without it DFS loops forever

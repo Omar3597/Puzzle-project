@@ -87,6 +87,10 @@ old tests. In the new report, boards are named only as in `report/results/`.
 
 ## Screenshots (the team takes them)
 
+The agent took both screenshots from the running app (`report/screenshots/`), with the
+settings described in the figure captions. The team may replace them with their own,
+under the same file names, and run the build again.
+
 Only 2, because the instructor sees the app running on the laptop. Put them in
 `report/screenshots/` with exactly these names:
 
@@ -119,29 +123,29 @@ placeholder in it.**
 The report is graded, so every box must be checked.
 
 **Content**
-- [ ] Every number matches the files in `report/results/` exactly.
-- [ ] Algorithm names are the same everywhere: text, tables, charts, GUI.
-- [ ] Every claim about complete / optimal / time / space is correct (compare with Russell &
+- [x] Every number matches the files in `report/results/` exactly.
+- [x] Algorithm names are the same everywhere: text, tables, charts, GUI.
+- [x] Every claim about complete / optimal / time / space is correct (compare with Russell &
       Norvig).
-- [ ] The solvability rule and the 2x2 example are correct (check them by hand).
-- [ ] Limits in the text (`MAX_NODES`, `MAX_SECONDS`) match the code.
+- [x] The solvability rule and the 2x2 example are correct (check them by hand).
+- [x] Limits in the text (`MAX_NODES`, `MAX_SECONDS`) match the code.
 
 **Language**
-- [ ] Spelling and grammar checked line by line (run a spell checker if one is available).
-- [ ] The same term is used for the same thing everywhere (blank, tile, state, move, expanded
+- [x] Spelling and grammar checked line by line (run a spell checker if one is available).
+- [x] The same term is used for the same thing everywhere (blank, tile, state, move, expanded
       node).
-- [ ] No AI tells left after `humanizer` (no em dashes, no filler, no inflated claims).
+- [x] No AI tells left after `humanizer` (no em dashes, no filler, no inflated claims).
 
 **Word layout**
-- [ ] The cover matches the spec above. Names and IDs are copied exactly.
-- [ ] The body starts on page 2, with page numbers.
-- [ ] No heading is alone at the bottom of a page; no table row is split across two pages.
-- [ ] Every table and figure fits the page width and is readable when printed in black and white.
-- [ ] No screenshot placeholder left.
-- [ ] 5-6 pages, not counting the cover.
+- [x] The cover matches the spec above. Names and IDs are copied exactly.
+- [x] The body starts on page 2, with page numbers.
+- [x] No heading is alone at the bottom of a page; no table row is split across two pages.
+- [x] Every table and figure fits the page width and is readable when printed in black and white.
+- [x] No screenshot placeholder left.
+- [x] 5-6 pages, not counting the cover.
 
 ## Done when
 
-- [ ] `python report/build_report.py` builds `report/REPORT.docx` with no warnings.
-- [ ] Every box in the checklist is checked.
+- [x] `python report/build_report.py` builds `report/REPORT.docx` with no warnings.
+- [x] Every box in the checklist is checked.
 - [ ] **The user has read the Word file and approved it.**
