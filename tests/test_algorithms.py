@@ -2,16 +2,17 @@
 import ast
 import random
 import threading
+from functools import partial
 from pathlib import Path
 
 import pytest
 
 from algorithms import ALGORITHMS
 from algorithms.base import LimitReached, SearchStats, run_algorithm
-from algorithms.informed import astar
-from algorithms.local_search import hill_climbing
+from algorithms.informed import astar, greedy
+from algorithms.local_search import hill_climbing, simulated_annealing
 from algorithms.memory_bounded import idastar
-from algorithms.uninformed import bfs
+from algorithms.uninformed import bfs, dfs
 from core.puzzle import Puzzle
 from tests.helpers import assert_legal_path
 
@@ -29,6 +30,8 @@ DEEP_4X4_SEED = 3
 DEEP_4X4_MOVES = 80
 SMALL_NODE_LIMIT = 1000
 HILL_CLIMBING_TRIES = 200
+SEED = 0
+EXPECTED_ALGORITHM_COUNT = 7
 
 
 def all_functions():
@@ -148,7 +151,93 @@ def test_hill_climbing_gets_stuck_on_some_board():
     pytest.fail("Hill Climbing never got stuck: the test boards are too easy")
 
 
+# ---------- new algorithms: Greedy and DFS (legal, reach the goal, never beat A*) ----------
+
+@pytest.mark.parametrize("algorithm", [greedy, dfs])
+@pytest.mark.parametrize("n, start, cost", OPTIMAL_COSTS)
+def test_non_optimal_algorithms_find_a_legal_path_at_least_as_long(algorithm, n, start, cost):
+    puzzle = Puzzle(n)
+    result = run_algorithm(algorithm, puzzle, start)
+    assert result.solved and result.message == "Solved"
+    assert result.path[-1] == puzzle.goal
+    assert_legal_path(puzzle, result.path, start)
+    assert len(result.path) - 1 >= cost
+
+
+def test_dfs_path_is_far_from_optimal_on_3x3():
+    puzzle = Puzzle(3)
+    result = run_algorithm(dfs, puzzle, MEDIUM_3X3)
+    assert result.solved
+    assert len(result.path) - 1 > 100 * 14  # thousands of moves for a 14-move puzzle
+
+
+def test_greedy_solves_a_5x5():
+    puzzle = Puzzle(5)
+    start = puzzle.shuffle(30, random.Random(SEED))
+    result = run_algorithm(greedy, puzzle, start)
+    assert result.solved
+    assert_legal_path(puzzle, result.path, start)
+
+
+def test_dfs_node_limit_on_a_deep_4x4():
+    puzzle = Puzzle(4)
+    start = puzzle.shuffle(DEEP_4X4_MOVES, random.Random(DEEP_4X4_SEED))
+    result = run_algorithm(dfs, puzzle, start, max_nodes=SMALL_NODE_LIMIT)
+    assert not result.solved
+    assert result.message.startswith("Node limit reached")
+
+
+# ---------- new algorithm: Simulated Annealing ----------
+
+def seeded_annealing(seed=SEED):
+    return partial(simulated_annealing, rng=random.Random(seed))
+
+
+def test_simulated_annealing_solves_an_easy_3x3():
+    puzzle = Puzzle(3)
+    result = run_algorithm(seeded_annealing(), puzzle, EASY_3X3)
+    assert result.solved
+    assert_legal_path(puzzle, result.path, EASY_3X3)
+
+
+def test_simulated_annealing_is_repeatable_with_a_seed():
+    puzzle = Puzzle(3)
+    first = run_algorithm(seeded_annealing(5), puzzle, MEDIUM_3X3)
+    second = run_algorithm(seeded_annealing(5), puzzle, MEDIUM_3X3)
+    assert first.path == second.path
+
+
+def test_simulated_annealing_escapes_where_hill_climbing_gets_stuck():
+    puzzle = Puzzle(3)
+    rng = random.Random(SEED)
+    for _ in range(HILL_CLIMBING_TRIES):
+        start = puzzle.shuffle(60, rng)
+        if run_algorithm(hill_climbing, puzzle, start).solved:
+            continue
+        result = run_algorithm(seeded_annealing(), puzzle, start)
+        assert result.solved
+        assert_legal_path(puzzle, result.path, start)
+        return
+    pytest.fail("Hill Climbing never got stuck: the test boards are too easy")
+
+
+def test_simulated_annealing_reports_when_it_cools_down_without_the_goal():
+    puzzle = Puzzle(3)
+    result = run_algorithm(partial(simulated_annealing, rng=random.Random(SEED), max_steps=5),
+                           puzzle, MEDIUM_3X3)
+    assert not result.solved
+    assert result.message == "Did not reach the goal (T cooled down)"
+    assert_legal_path(puzzle, result.path, MEDIUM_3X3)
+
+
 # ---------- registry ----------
+
+def test_registry_has_all_seven_algorithms():
+    assert len(ALGORITHMS) == EXPECTED_ALGORITHM_COUNT
+    categories = [info.category for info in ALGORITHMS]
+    assert categories == ["Uninformed", "Uninformed", "Informed", "Informed",
+                          "Memory-bounded", "Local search", "Local search"]
+
 
 def test_registry_entries_are_complete():
     names = [info.name for info in ALGORITHMS]

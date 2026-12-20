@@ -50,7 +50,7 @@ def simulated_annealing(puzzle, start, stats, rng=random,
   take it with probability `exp(-delta / T)`. Then `T = T * cooling`.
 - Stop when the goal is reached, or T is close to 0, or after `max_steps`. The message is
   `"Solved"` or `"Did not reach the goal (T cooled down)"`.
-- Start with T0 = 10, cooling 0.999 and max steps 50,000, then tune them on 3x3 shuffles. Write
+- Start with T0 = 10, cooling 0.999 and max steps 50,000, then tune them on 3x3 shuffles (done: T0 = 1, cooling 0.99997 solves 100 of 100, the first values only 25 of 100; see the comment in `local_search.py`). Write
   the final values as named constants, with a comment on how they were chosen.
 - The returned path is the real walk (it can be long, and it wanders). The GUI handles long paths
   (M4).
@@ -91,6 +91,6 @@ ALGORITHMS = [
 
 ## Done when
 
-- [ ] 7 algorithms are in the registry.
-- [ ] `pytest` passes.
-- [ ] Each new function has the full docstring.
+- [x] 7 algorithms are in the registry.
+- [x] `pytest` passes.
+- [x] Each new function has the full docstring.
