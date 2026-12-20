@@ -126,7 +126,7 @@ each of those files.
 Progress:
 
 - [x] M1 Core puzzle
-- [ ] M2 Algorithm framework
+- [x] M2 Algorithm framework
 - [ ] M3 New algorithms
 - [ ] M4 GUI
 - [ ] M5 Benchmark and Docker

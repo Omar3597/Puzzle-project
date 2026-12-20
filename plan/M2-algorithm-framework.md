@@ -43,12 +43,13 @@ class SearchStats:
             self.explored.append(state)
         if self.expanded > self.max_nodes:
             raise LimitReached(f"Node limit reached ({self.max_nodes:,})")
-        # Checking the clock is slow, so only every 1000 nodes
+        # Checking an Event is cheap, so Cancel reacts on every node
+        if self.cancel_event is not None and self.cancel_event.is_set():
+            raise LimitReached("Cancelled")
+        # Reading the clock is slow, so only every 1000 nodes
         if self.expanded % 1000 == 0:
             if time.perf_counter() - self.start > self.max_seconds:
                 raise LimitReached(f"Time limit reached ({self.max_seconds} s)")
-            if self.cancel_event is not None and self.cancel_event.is_set():
-                raise LimitReached("Cancelled")
 ```
 
 ### `SearchResult`
@@ -163,9 +164,9 @@ The list order is the menu order: group by category, in lecture order.
 
 ## Done when
 
-- [ ] `algorithms.py` is deleted and the package exists.
-- [ ] The 4 algorithms follow the contract and have the full docstring.
-- [ ] Results match the old version (same costs as in the old root `REPORT.md`: 2, 14 and 31).
-- [ ] `pytest` passes.
+- [x] `algorithms.py` is deleted and the package exists.
+- [x] The 4 algorithms follow the contract and have the full docstring.
+- [x] Results match the old version (same costs as in the old root `REPORT.md`: 2, 14 and 31).
+- [x] `pytest` passes.
 
 The old `app.py` will not run between M2 and M4. That is expected: M4 rewrites it.
