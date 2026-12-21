@@ -21,7 +21,7 @@ The agent is a goal-based, problem-solving agent. It searches its model of the p
 | Actuators | move the blank Up, Down, Left or Right |
 | Sensors | the position of every tile (the current state) |
 
-## 2. Problem formulation
+## 2. Problem formulation and methodology
 
 - **States:** a tuple of N² numbers read row by row, with `0` for the blank, for example `(1, 2, 3, 4, 0, 6, 7, 5, 8)`.
 - **Initial state:** the goal after the number of random moves the user chose (1 to 200). A shuffle never undoes its previous move, and it starts from the goal, so the start state is always solvable.
